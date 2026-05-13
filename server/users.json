@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "usuario": "admin",
+    "senha": "1234",
+    "cargo":"01"
+  },
+  {
+    "id": 2,
+    "usuario": "kaua.valadares",
+    "senha": "2809",
+    "cargo":"02"
+  },
+  {
+    "id": 3,
+    "usuario": "Visitante",
+    "senha": "12345",
+    "cargo":"03"
+  },
+
+    {
+    "id": 4,
+    "usuario": "TESTE",
+    "senha": "3035",
+    "cargo":"04" 
+  } 
+]

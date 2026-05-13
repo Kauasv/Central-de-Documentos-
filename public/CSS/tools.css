@@ -1,0 +1,109 @@
+  /*pagina de estilos */
+  <style>
+    /* Estilização global da página */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      width: 100vw;
+      min-height: 100vh;
+        background: linear-gradient(135deg, oklab(89.869% -0.0254 0.18385), #e8aa00, #c69100); /* Fundo gradiente */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      color: #fff;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 10px;
+      box-shadow:#000 ;
+
+    }
+
+    nav a {
+      font-size: 20px;
+      color: #000000;
+      text-decoration: none;
+      font-weight: bold;
+      background-color:#fff ;
+      padding: 2%;
+      border-radius: 15%;
+      
+    }
+    nav a:hover {
+      color: #3c3c3c6c;
+      font-size: 22px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 900px;
+      background-color: rgba(30, 30, 30, 0.9);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+      margin-bottom: 20px;
+    }
+
+    input[type="file"],
+    input[type="text"],
+    button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      border-radius: 6px;
+      border: none;
+      font-weight: bold;
+      background-color: #ffffff;
+      color: #000;
+      cursor: pointer;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    button:hover {
+      background-color: #ffa200;
+    }
+
+    /* Estilo da caixa onde o conteúdo convertido será exibido */
+    #output-container {
+      background-color: #fff;
+      color: #000;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 20px;
+      min-height: 300px;
+      line-height: 1.6;
+      font-size: 16px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-y: auto;
+      max-height: 600px;
+      border: 2px solid #ffa600;
+    }
+
+    #output-container p {
+      margin-bottom: 12px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: auto;
+      color: #ccc;
+      font-size: 14px;
+    }
+  </style>

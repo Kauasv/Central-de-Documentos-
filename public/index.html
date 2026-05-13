@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - ClientDesk </title>
+  <link rel="stylesheet" href="CSS/telalogin.css">
+ <!-- <link rel="icon" type="image/png" href="informaçoes/imagens/Logo-Mais1.png">Ícone da aba do navegador -->
+</head>
+
+
+<Style>
+  /* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== PALETA DE CORES GLOBAL ===== */
+:root {
+    --yellow-1: #ffc800;
+    --yellow-2: #e3a500;
+    --yellow-3: #c98a00;
+    --dark-1: #0e0e0e;
+    --dark-2: #1a1a1a;
+    --dark-overlay: rgba(0, 0, 0, 0.65);
+    --white: #ffffff;
+}
+
+/* ===== FUNDO DO LOGIN ===== */
+body {
+    width: 100vw;
+    height: 100vh;
+    background-image: url('../informaçoes/imagens/fundo_login.png'); /* Corrigido */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--white);
+}
+
+/* ===== DARK MODE ===== */
+body.dark-mode {
+    background: linear-gradient(135deg, var(--dark-1), var(--dark-2), #262626);
+}
+
+/* ===== FORMULÁRIO ===== */
+form {
+    background-color: var(--dark-1);
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.323);
+    width: 100%;
+    max-width: 350px;
+    text-align: center;
+}
+
+/* ===== LOGO ===== */
+h1 img {
+    width: 120px;   
+    height: auto;   
+    display: block;
+    margin: 0 auto; 
+}
+
+/* ===== TÍTULO ===== */
+h3 {
+    color: var(--white);
+    margin-bottom: 25px;
+    font-size: 24px;
+}
+
+/* ===== INPUTS ===== */
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--dark-2);
+    color: var(--white);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Foco no input */
+input[type="text"]:focus,
+input[type="password"]:focus {
+    background-color: #333;
+    box-shadow: 0 0 5px var(--yellow-1);
+}
+
+/* ===== BOTÃO LOGIN ===== */
+input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--yellow-1);
+    border: none;
+    border-radius: 8px;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+input[type="submit"]:hover {
+    background-color: var(--yellow-2);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: #ddd;
+    font-size: 14px;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+</Style>
+
+
+<body>
+
+  <form id="loginForm">
+    <h1><img src="informaçoes/imagens/Logo-Mais1.png" alt="Logo"></h1>
+    <h3>Gestor de Tarefas</h3>
+    <input type="text" id="login" placeholder="Usuário" required autocomplete="username">
+    <input type="password" id="senha" placeholder="Senha" required autocomplete="current-password">
+    <input type="submit" value="Entrar">
+  </form>
+
+  <p id="status"></p>
+
+  <!-- Script de validação de login -->
+  <script>
+    const form = document.getElementById("loginForm");
+    const statusMsg = document.getElementById("status");
+
+    form.addEventListener("submit", async (enter) => {
+      enter.preventDefault();
+
+      const username = document.getElementById("login").value.trim();
+      const password = document.getElementById("senha").value.trim();
+
+      if (!username || !password) {
+        statusMsg.textContent = "⚠️ Preencha todos os campos.";
+        statusMsg.style.color = "orange";
+        return;
+      }
+
+      statusMsg.textContent = "⏳ Autenticando...";
+      statusMsg.style.color = "#555";
+
+      try {
+        const response = await fetch("/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username, password }),
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          statusMsg.textContent = `✅ Bem-vindo, ${data.user}! Redirecionando...`;
+          statusMsg.style.color = "green";
+          setTimeout(() => {
+            window.location.href = "/Home";
+          }, 1200);
+        } else {
+          statusMsg.textContent = `❌ ${data.error || "Usuário ou senha inválidos."}`;
+          statusMsg.style.color = "red";
+        }
+      } catch (err) {
+        statusMsg.textContent = `❌ Erro ao conectar ao servidor.`;
+        statusMsg.style.color = "red";
+        console.error(err);
+      }
+    });
+  </script>
+
+  <!-- Script do botão de tema -->
+  <script src="Scripts/Buton.js"></script>
+
+  <!-- Rodapé -->
+  <footer>
+    Feito por Kauã Silva • maiscs
+  </footer>
+</body>
+</html>
