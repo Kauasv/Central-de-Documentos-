@@ -772,9 +772,17 @@ RESPONSIVO
 
     </div>
 
-    <button onclick="comparar()">
-      Comparar
-    </button>
+    <div style="display:flex; gap:15px; flex-wrap:wrap; margin-bottom:30px;">
+
+      <button onclick="comparar()">
+        Comparar
+      </button>
+
+      <button onclick="exportarExcel()">
+        Exportar Excel
+      </button>
+
+    </div>
 
     <table id="resultado">
 
@@ -1104,13 +1112,25 @@ RESPONSIVO
 
         );
 
-      const dataKeyMinha =
-        keysMinha.find(k =>
+        const dataKeyMinha =
+          keysMinha.find(k => {
 
-          k.toLowerCase()
-          .includes("data")
+            const nome =
+              k.toLowerCase();
 
-        );
+            return (
+
+              nome.includes("data") ||
+
+              nome.includes("venc") ||
+
+              nome.includes("vencto") ||
+
+              nome.includes("vencimento")
+
+            );
+
+          });
 
       // ==================================
       // DADOS MINHA PLANILHA
@@ -1304,14 +1324,24 @@ RESPONSIVO
       // ==================================
 
       const dataKey =
-        Object.keys(registro).find(k =>
+        Object.keys(registro).find(k => {
 
-          k.toLowerCase().includes("vencto") ||
+          const nome =
+            k.toLowerCase();
 
-          k.toLowerCase().includes("venc")
+          return (
 
-        );
+            nome.includes("vencto") ||
 
+            nome.includes("venc") ||
+
+            nome.includes("vencimento") ||
+
+            nome.includes("data")
+
+          );
+
+        });
       // ==================================
       // VALOR PROTHEUS
       // ==================================
@@ -1416,6 +1446,29 @@ RESPONSIVO
     });
 
   }
+
+// ======================================
+// EXPORTAR EXCEL
+// ======================================
+
+    function exportarExcel(){
+
+      const tabela =
+        document.getElementById("resultado");
+
+      const workbook =
+        XLSX.utils.table_to_book(
+          tabela,
+          {
+            sheet: "Conferencia"
+          }
+        );
+
+      XLSX.writeFile(
+        workbook,
+        "Conferencia_Financeira.xlsx"
+      );
+    }
 </script> 
     <script src="../scripts/Sidenav.js"></script>
     <!--Script para poder realizara a açãodo botão de dark e white -->
