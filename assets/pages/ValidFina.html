@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Conferência Financeira</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+<style>
+/* =========================================================
+RESET
+========================================================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+
+  font-family:
+  'Segoe UI',
+  Tahoma,
+  Geneva,
+  Verdana,
+  sans-serif;
+}
+
+/* =========================================================
+HTML / BODY
+========================================================= */
+
+html,
+body{
+
+  width:100%;
+  min-height:100%;
+
+  overflow:auto;
+
+  scroll-behavior:smooth;
+}
+
+/* =========================================================
+PALETA
+========================================================= */
+
+:root{
+
+  --color-1:#0020bd;
+
+  --color-2:#001682;
+
+  --color-3:#000741;
+
+  --border-color:#ff0000;
+
+  --White-Color:#f93131;
+
+  --dark-1:#0e0e0e;
+
+  --dark-2:#2b2a2a;
+
+  --dark-overlay:
+  rgba(0,0,0,.90);
+
+  --white:#ffffff;
+}
+
+/* =========================================================
+BODY
+========================================================= */
+
+body{
+
+  background:
+  linear-gradient(
+    135deg,
+    var(--White-Color),
+    var(--color-1),
+    var(--color-2),
+    var(--color-3),
+    var(--White-Color)
+  );
+
+  color:var(--white);
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  padding:30px;
+
+  transition:.4s;
+}
+
+/* =========================================================
+CONTAINER
+========================================================= */
+
+.container{
+
+  width:100%;
+
+  max-width:1500px;
+}
+
+/* =========================================================
+TÍTULO
+========================================================= */
+
+h1{
+
+  font-size:42px;
+
+  text-align:center;
+
+  margin-bottom:35px;
+
+  letter-spacing:1px;
+
+  background:
+  linear-gradient(
+    90deg,
+    #ffffff,
+    #ffd0d0
+  );
+
+  -webkit-background-clip:text;
+
+  -webkit-text-fill-color:transparent;
+
+  text-shadow:
+  0 0 12px rgba(0,0,0,.5);
+}
+
+/* =========================================================
+TÍTULO
+========================================================= */
+
+p{
+
+  font-size:16px;
+
+  text-align:center;
+
+  margin-bottom:35px;
+
+  letter-spacing:1px;
+
+  background:
+  linear-gradient(
+    90deg,
+    #ffffff,
+    #ffd0d0
+  );
+
+  -webkit-background-clip:text;
+
+  -webkit-text-fill-color:transparent;
+
+  text-shadow:
+  0 0 12px rgba(0,0,0,.5);
+}
+
+
+/* =========================================================
+UPLOAD AREA
+========================================================= */
+
+.upload-area{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(320px,1fr));
+
+  gap:25px;
+
+  margin-bottom:30px;
+}
+
+/* =========================================================
+CARDS
+========================================================= */
+
+.card{
+
+  background:
+  rgba(25,25,25,.78);
+
+  border:
+  1px solid rgba(255,255,255,.10);
+
+  border-radius:18px;
+
+  padding:30px;
+
+  box-shadow:
+  0 0 20px rgba(0,0,0,.45);
+
+  transition:.3s;
+
+  backdrop-filter:blur(10px);
+
+  -webkit-backdrop-filter:blur(10px);
+
+  animation:fadeUp .5s ease;
+}
+
+.card:hover{
+
+  transform:
+  translateY(-5px);
+
+  box-shadow:
+  0 0 25px rgba(255,0,0,.35);
+
+  border-color:
+  rgba(255,0,0,.45);
+}
+
+.card h2{
+
+  margin-bottom:20px;
+
+  color:white;
+
+  font-size:24px;
+}
+
+/* =========================================================
+INPUT FILE
+========================================================= */
+
+input[type="file"]{
+
+  width:100%;
+
+  padding:15px;
+
+  border-radius:12px;
+
+  border:
+  2px dashed rgba(255,255,255,.18);
+
+  background:
+  rgba(255,255,255,.05);
+
+  color:white;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+input[type="file"]:hover{
+
+  border-color:red;
+
+  background:
+  rgba(255,0,0,.08);
+}
+
+input[type="file"]::file-selector-button{
+
+  border:none;
+
+  padding:10px 18px;
+
+  border-radius:8px;
+
+  background:
+  linear-gradient(
+    135deg,
+    var(--color-1),
+    var(--color-2)
+  );
+
+  color:white;
+
+  cursor:pointer;
+
+  margin-right:15px;
+
+  transition:.3s;
+}
+
+input[type="file"]::file-selector-button:hover{
+
+  background:
+  linear-gradient(
+    135deg,
+    var(--White-Color),
+    #b30000
+  );
+}
+
+/* =========================================================
+BOTÃO
+========================================================= */
+
+button{
+
+  border:none;
+
+  padding:16px 28px;
+
+  border-radius:12px;
+
+  background:
+  linear-gradient(
+    135deg,
+    var(--color-1),
+    var(--color-2)
+  );
+
+  color:white;
+
+  font-size:16px;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+  transition:.3s;
+
+  box-shadow:
+  0 0 15px rgba(0,32,189,.5);
+
+  margin-bottom:30px;
+
+  position:relative;
+
+  overflow:hidden;
+
+  animation:fadeUp .5s ease;
+}
+
+button::before{
+
+  content:"";
+
+  position:absolute;
+
+  top:0;
+  left:-100%;
+
+  width:100%;
+  height:100%;
+
+  background:
+  linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.18),
+    transparent
+  );
+
+  transition:.5s;
+}
+
+button:hover::before{
+
+  left:100%;
+}
+
+button:hover{
+
+  background:
+  linear-gradient(
+    135deg,
+    var(--White-Color),
+    #c30000
+  );
+
+  transform:
+  scale(1.03);
+
+  box-shadow:
+  0 0 20px rgba(255,0,0,.6);
+}
+
+/* =========================================================
+TABELA
+========================================================= */
+
+.table-container{
+
+  width:100%;
+
+  overflow-x:auto;
+
+  border-radius:18px;
+}
+
+table{
+
+  width:100%;
+
+  border-collapse:collapse;
+
+  background:
+  rgba(20,20,20,.85);
+
+  overflow:hidden;
+
+  border-radius:18px;
+
+  box-shadow:
+  0 0 25px rgba(0,0,0,.45);
+
+  border:
+  1px solid rgba(255,255,255,.05);
+
+  backdrop-filter:blur(8px);
+
+  animation:fadeUp .5s ease;
+}
+
+/* =========================================================
+HEADER TABELA
+========================================================= */
+
+th{
+
+  background:
+  linear-gradient(
+    135deg,
+    var(--color-3),
+    var(--color-1)
+  );
+
+  color:white;
+
+  padding:18px;
+
+  font-size:14px;
+
+  text-transform:uppercase;
+
+  letter-spacing:1px;
+
+  border-bottom:
+  1px solid rgba(255,255,255,.08);
+
+  box-shadow:
+  inset 0 -1px 0 rgba(255,255,255,.08),
+  0 0 15px rgba(0,32,189,.25);
+}
+
+/* =========================================================
+COLUNAS
+========================================================= */
+
+td{
+
+  padding:16px;
+
+  text-align:center;
+
+  border-bottom:
+  1px solid rgba(255,255,255,.06);
+
+  color:#f3f3f3;
+
+  font-size:15px;
+}
+
+/* =========================================================
+HOVER LINHA
+========================================================= */
+
+tbody tr{
+
+  transition:.2s;
+}
+
+tbody tr:nth-child(even){
+
+  background:
+  rgba(255,255,255,.02);
+}
+
+tbody tr:hover{
+
+  background:
+  rgba(255,255,255,.04);
+}
+
+/* =========================================================
+STATUS
+========================================================= */
+
+.ok{
+
+  background:
+  rgba(0,255,80,.15) !important;
+
+  color:#9cffb3;
+
+  border-left:
+  5px solid #00ff66;
+}
+
+.erro{
+
+  background:
+  rgba(255,0,0,.18) !important;
+
+  color:#ffd2d2;
+
+  border-left:
+  5px solid #ff2d2d;
+}
+
+.nao-encontrado{
+
+  background:
+  rgba(255,193,7,.18) !important;
+
+  color:#ffe28a;
+
+  border-left:
+  5px solid #ffc107;
+}
+
+/* =========================================================
+ANIMAÇÃO
+========================================================= */
+
+@keyframes fadeUp{
+
+  from{
+
+    opacity:0;
+
+    transform:
+    translateY(15px);
+  }
+
+  to{
+
+    opacity:1;
+
+    transform:
+    translateY(0);
+  }
+}
+
+/* =========================================================
+SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar{
+
+  width:10px;
+  height:10px;
+}
+
+::-webkit-scrollbar-track{
+
+  background:#111;
+}
+
+::-webkit-scrollbar-thumb{
+
+  background:
+  linear-gradient(
+    180deg,
+    var(--White-Color),
+    var(--color-1)
+  );
+
+  border-radius:20px;
+}
+/* =========================================================
+DARK MODE
+========================================================= */
+
+body.dark-mode{
+
+  background:
+  linear-gradient(
+    135deg,
+    #050505,
+    #0f172a,
+    #111827,
+    #000000
+  );
+
+  color:#f3f4f6;
+}
+
+/* =========================================================
+CARDS
+========================================================= */
+
+body.dark-mode .card{
+
+  background:
+  rgba(10,10,10,.88);
+
+  border:
+  1px solid rgba(255,255,255,.06);
+
+  box-shadow:
+  0 0 25px rgba(0,0,0,.65);
+}
+
+/* =========================================================
+TABELA
+========================================================= */
+
+body.dark-mode table{
+
+  background:
+  rgba(5,5,5,.92);
+}
+
+body.dark-mode th{
+
+  background:
+  linear-gradient(
+    135deg,
+    #000000,
+    #111827
+  );
+}
+
+body.dark-mode td{
+
+  color:#e5e7eb;
+
+  border-bottom:
+  1px solid rgba(255,255,255,.04);
+}
+
+/* =========================================================
+INPUT FILE
+========================================================= */
+
+body.dark-mode input[type="file"]{
+
+  background:
+  rgba(255,255,255,.03);
+
+  border:
+  2px dashed rgba(255,255,255,.10);
+
+  color:white;
+}
+
+/* =========================================================
+BOTÃO
+========================================================= */
+
+body.dark-mode button{
+
+  background:
+  linear-gradient(
+    135deg,
+    #111827,
+    #1e293b
+  );
+
+  box-shadow:
+  0 0 20px rgba(0,0,0,.45);
+}
+
+body.dark-mode button:hover{
+
+  background:
+  linear-gradient(
+    135deg,
+    #dc2626,
+    #991b1b
+  );
+}
+
+/* =========================================================
+STATUS
+========================================================= */
+
+body.dark-mode .ok{
+
+  background:
+  rgba(0,255,100,.12) !important;
+}
+
+body.dark-mode .erro{
+
+  background:
+  rgba(255,0,0,.15) !important;
+}
+
+body.dark-mode .nao-encontrado{
+
+  background:
+  rgba(255,193,7,.12) !important;
+}
+/* =========================================================
+RESPONSIVO
+========================================================= */
+
+@media(max-width:768px){
+
+  body{
+
+    padding:20px;
+  }
+
+  h1{
+
+    font-size:32px;
+  }
+
+  .upload-area{
+
+    grid-template-columns:1fr;
+  }
+
+  button{
+
+    width:100%;
+  }
+
+  table{
+
+    min-width:1100px;
+  }
+}
+</style>
+<body>
+
+  <div class="container">
+
+    <h1>Conferência Financeira</h1>
+    
+    <p>Este programa tem a função de comparar dados entre a planilha do financeiro e a do contas a pagar/Receber do Protheus</p>
+    <br>
+    <div class="upload-area">
+
+      <div class="card">
+
+        <h2>Minha Planilha</h2>
+        
+
+        <input
+          type="file"
+          id="planilha1"
+          accept=".xlsx,.xls,.csv"
+        >
+
+      </div>
+
+      <div class="card">
+
+        <h2>Planilha Protheus</h2>
+
+        <input
+          type="file"
+          id="planilha2"
+          accept=".xlsx,.xls,.csv"
+        >
+
+      </div>
+
+    </div>
+
+    <button onclick="comparar()">
+      Comparar
+    </button>
+
+    <table id="resultado">
+
+      <thead>
+
+        <tr>
+
+          <th>Título</th>
+          <th>Parcela</th>
+
+          <th>Valor Minha</th>
+          <th>Valor Protheus</th>
+          <th>Status Valor</th>
+
+          <th>Data Minha</th>
+          <th>Data Protheus</th>
+          <th>Status Data</th>
+
+          <th>Status Geral</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody></tbody>
+
+    </table>
+
+  </div>
+
+  
+
+<script>
+      let minhaPlanilha = [];
+  let protheusPlanilha = [];
+
+  // ======================================
+  // EVENTOS
+  // ======================================
+
+  document
+    .getElementById("planilha1")
+    .addEventListener("change", (e) => {
+
+      carregarArquivo(
+        e.target.files[0],
+        "minha"
+      );
+
+    });
+
+  document
+    .getElementById("planilha2")
+    .addEventListener("change", (e) => {
+
+      carregarArquivo(
+        e.target.files[0],
+        "protheus"
+      );
+
+    });
+
+  // ======================================
+  // CARREGAR ARQUIVOS
+  // ======================================
+
+  function carregarArquivo(file, tipo){
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+
+      const data =
+        new Uint8Array(e.target.result);
+
+      const workbook =
+        XLSX.read(data, {
+          type: "array"
+        });
+
+      const sheet =
+        workbook.Sheets[
+          workbook.SheetNames[0]
+        ];
+
+      const json =
+        XLSX.utils.sheet_to_json(sheet, {
+          defval: "",
+          raw: true
+        });
+
+      console.log("COLUNAS:");
+      console.log(Object.keys(json[0]));
+
+      if(tipo === "minha"){
+
+        minhaPlanilha = json;
+
+        console.log(
+          "MINHA PLANILHA",
+          minhaPlanilha
+        );
+
+      }else{
+
+        protheusPlanilha = json;
+
+        console.log(
+          "PROTHEUS",
+          protheusPlanilha
+        );
+      }
+
+      alert(tipo + " carregada!");
+
+    };
+
+    reader.readAsArrayBuffer(file);
+  }
+
+  // ======================================
+  // NORMALIZA TITULO
+  // ======================================
+
+  function normalizarTitulo(valor){
+
+    return String(valor || "")
+
+      .replace(/\D/g, "")
+      .replace(/^0+/, "")
+      .trim();
+  }
+
+  // ======================================
+  // NORMALIZA PARCELA
+  // ======================================
+
+  function normalizarParcela(valor){
+
+    return String(valor || "")
+
+      .replace(/\D/g, "")
+      .replace(/^0+/, "")
+      .trim();
+  }
+
+  // ======================================
+  // NORMALIZA VALOR
+  // ======================================
+
+  function normalizarValor(valor){
+
+    if(
+      valor === null ||
+      valor === undefined ||
+      valor === ""
+    ){
+      return 0;
+    }
+
+    // ==================================
+    // SE FOR NUMERO
+    // ==================================
+
+    if(typeof valor === "number"){
+
+      if(valor > 9999){
+
+        return Number(
+          (valor / 100).toFixed(2)
+        );
+      }
+
+      return Number(
+        valor.toFixed(2)
+      );
+    }
+
+    // ==================================
+    // STRING
+    // ==================================
+
+    valor = String(valor)
+
+      .replace("R$", "")
+      .replace(/\s/g, "")
+      .trim();
+
+    // ==================================
+    // 5.345,01
+    // ==================================
+
+    if(
+      valor.includes(".") &&
+      valor.includes(",")
+    ){
+
+      valor = valor
+
+        .replace(/\./g, "")
+        .replace(",", ".");
+    }
+
+    // ==================================
+    // 534501
+    // ==================================
+
+    else if(
+      /^\d+$/.test(valor)
+    ){
+
+      valor =
+        Number(valor) / 100;
+    }
+
+    // ==================================
+    // 5345,01
+    // ==================================
+
+    else if(
+      valor.includes(",")
+    ){
+
+      valor =
+        valor.replace(",", ".");
+    }
+
+    return Number(
+      parseFloat(valor).toFixed(2)
+    ) || 0;
+  }
+
+  // ======================================
+  // NORMALIZA DATA
+  // ======================================
+
+  function normalizarData(data){
+
+    if(!data) return "";
+
+    // ==================================
+    // DATA SERIAL EXCEL
+    // ==================================
+
+    if(
+      typeof data === "number" ||
+      /^\d+$/.test(data)
+    ){
+
+      const numero =
+        Number(data);
+
+      // ==================================
+      // CONVERSÃO EXCEL
+      // ==================================
+
+      const utc_days =
+        Math.floor(numero - 25569);
+
+      const utc_value =
+        utc_days * 86400;
+
+      const date_info =
+        new Date(utc_value * 1000);
+
+      // ==================================
+      // DIA / MES / ANO
+      // ==================================
+
+      const dia =
+        String(
+          date_info.getUTCDate()
+        ).padStart(2, "0");
+
+      const mes =
+        String(
+          date_info.getUTCMonth() + 1
+        ).padStart(2, "0");
+
+      const ano =
+        date_info.getUTCFullYear();
+
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    // ==================================
+    // DATA NORMAL
+    // ==================================
+
+    return String(data).trim();
+  }
+  // ======================================
+  // COMPARAÇÃO
+  // ======================================
+
+  function comparar(){
+
+    const tbody =
+      document.querySelector(
+        "#resultado tbody"
+      );
+
+    tbody.innerHTML = "";
+
+    minhaPlanilha.forEach((item) => {
+
+      // ==================================
+      // PEGA COLUNAS DA MINHA PLANILHA
+      // ==================================
+
+      const keysMinha =
+        Object.keys(item);
+
+      const notaKey =
+        keysMinha.find(k =>
+
+          k.toLowerCase()
+          .includes("nota")
+
+        );
+
+      const valorKeyMinha =
+        keysMinha.find(k =>
+
+          k.toLowerCase()
+          .includes("valor")
+
+        );
+
+      const dataKeyMinha =
+        keysMinha.find(k =>
+
+          k.toLowerCase()
+          .includes("data")
+
+        );
+
+      // ==================================
+      // DADOS MINHA PLANILHA
+      // ==================================
+
+      const nota =
+        item[notaKey];
+
+      console.log({
+
+        notaKey,
+        valorKeyMinha,
+        dataKeyMinha,
+
+        nota: item[notaKey],
+        valor: item[valorKeyMinha],
+        data: item[dataKeyMinha]
+
+      });
+
+      if(!nota) return;
+
+      // ==================================
+      // TITULO / PARCELA
+      // ==================================
+
+      const partes =
+        String(nota)
+
+          .replace(/\s/g, "")
+          .split("-");
+
+      const titulo =
+        normalizarTitulo(
+          partes[0]
+        );
+
+      const parcela =
+        normalizarParcela(
+          partes[1]
+        );
+
+      // ==================================
+      // VALOR MINHA PLANILHA
+      // ==================================
+
+      const valorMinha =
+        normalizarValor(
+          item[valorKeyMinha]
+        );
+
+      // ==================================
+      // DATA MINHA PLANILHA
+      // ==================================
+
+      const dataMinha =
+        normalizarData(
+          item[dataKeyMinha]
+        );
+
+      // ==================================
+      // PROCURA NO PROTHEUS
+      // ==================================
+
+      const registro =
+        protheusPlanilha.find((p) => {
+
+          const keys =
+            Object.keys(p);
+
+          // ==================================
+          // COLUNA TITULO
+          // ==================================
+
+          const tituloKey =
+            keys.find(k =>
+
+              k.toLowerCase()
+              .includes("titulo")
+
+            );
+
+          // ==================================
+          // COLUNA PARCELA
+          // ==================================
+
+          const parcelaKey =
+            keys.find(k =>
+
+              k.toLowerCase()
+              .includes("parcela")
+
+            );
+
+          const tituloProtheus =
+            normalizarTitulo(
+              p[tituloKey]
+            );
+
+          const parcelaProtheus =
+            normalizarParcela(
+              p[parcelaKey]
+            );
+
+          console.log({
+
+            tituloMinha: titulo,
+            tituloProtheus,
+
+            parcelaMinha: parcela,
+            parcelaProtheus
+
+          });
+
+          // ==================================
+          // SEM PARCELA NO PROTHEUS
+          // ==================================
+
+          if(
+            !parcelaProtheus ||
+            parcelaProtheus === ""
+          ){
+
+            return (
+              tituloProtheus == titulo
+            );
+          }
+
+          // ==================================
+          // COMPARAÇÃO NORMAL
+          // ==================================
+
+          return (
+
+            tituloProtheus == titulo &&
+            parcelaProtheus == parcela
+
+          );
+
+        });
+
+      // ==================================
+      // CRIA LINHA
+      // ==================================
+
+      const tr =
+        document.createElement("tr");
+
+      // ==================================
+      // NÃO ENCONTRADO
+      // ==================================
+
+      if(!registro){
+
+        tr.classList.add(
+          "nao-encontrado"
+        );
+
+        tr.innerHTML = `
+
+          <td>${titulo}</td>
+
+          <td>${parcela}</td>
+
+          <td colspan="7">
+            NÃO ENCONTRADO
+          </td>
+
+        `;
+
+        tbody.appendChild(tr);
+
+        return;
+      }
+
+      // ==================================
+      // COLUNA VALOR PROTHEUS
+      // ==================================
+
+      const valorKey =
+        Object.keys(registro).find(k =>
+
+          k.toLowerCase().includes("vlr") ||
+
+          k.toLowerCase().includes("valor")
+
+        );
+
+      // ==================================
+      // COLUNA DATA PROTHEUS
+      // ==================================
+
+      const dataKey =
+        Object.keys(registro).find(k =>
+
+          k.toLowerCase().includes("vencto") ||
+
+          k.toLowerCase().includes("venc")
+
+        );
+
+      // ==================================
+      // VALOR PROTHEUS
+      // ==================================
+
+      const valorProtheus =
+        normalizarValor(
+          registro[valorKey]
+        );
+
+      // ==================================
+      // DATA PROTHEUS
+      // ==================================
+
+      const dataProtheus =
+        normalizarData(
+          registro[dataKey]
+        );
+
+      // ==================================
+      // COMPARAÇÃO VALOR
+      // ==================================
+
+      const valorOk =
+
+        Math.abs(
+          valorMinha - valorProtheus
+        ) < 0.01;
+
+      // ==================================
+      // COMPARAÇÃO DATA
+      // ==================================
+
+      const dataOk =
+        dataMinha == dataProtheus;
+
+      // ==================================
+      // COR LINHA
+      // ==================================
+
+      tr.classList.add(
+
+        valorOk && dataOk
+          ? "ok"
+          : "erro"
+
+      );
+
+      // ==================================
+      // HTML LINHA
+      // ==================================
+
+      tr.innerHTML = `
+
+        <td>${titulo}</td>
+
+        <td>${parcela}</td>
+
+        <td>
+          ${valorMinha.toLocaleString(
+            "pt-BR",
+            {
+              minimumFractionDigits: 2
+            }
+          )}
+        </td>
+
+        <td>
+          ${valorProtheus.toLocaleString(
+            "pt-BR",
+            {
+              minimumFractionDigits: 2
+            }
+          )}
+        </td>
+
+        <td>
+          ${valorOk ? "✅" : "❌"}
+        </td>
+
+        <td>${dataMinha}</td>
+
+        <td>${dataProtheus}</td>
+
+        <td>
+          ${dataOk ? "✅" : "❌"}
+        </td>
+
+        <td>
+
+          ${
+            valorOk && dataOk
+              ? "OK"
+              : "DIVERGENTE"
+          }
+
+        </td>
+
+      `;
+
+      tbody.appendChild(tr);
+
+    });
+
+  }
+</script> 
+    <script src="../scripts/Sidenav.js"></script>
+    <!--Script para poder realizara a açãodo botão de dark e white -->
+    <script src="../scripts/Buton.js"></script> 
+
+</body>
+</html>

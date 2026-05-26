@@ -1,26 +1,24 @@
 {
-  "name": "projeto-sd-4",
+  "name": "central-de-documentos-",
   "version": "1.0.0",
-  "description": "Projeto Help Desk - Em Desenvolvimento\r Este é um projeto em fase de testes, desenvolvido com o objetivo de facilitar o ambiente de trabalho na área de Help Desk.",
-  "main": "index.js",
-  "type": "module",
-  "scripts": {
-    "start": "node index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "description": "",
+  "homepage": "https://github.com/Kauasv/Central-de-Documentos-#readme",
+  "bugs": {
+    "url": "https://github.com/Kauasv/Central-de-Documentos-/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Kauasv/Projeto-SD-4.git"
+    "url": "git+https://github.com/Kauasv/Central-de-Documentos-.git"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/Kauasv/Projeto-SD-4/issues"
+  "author": "",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
   },
-  "homepage": "https://github.com/Kauasv/Projeto-SD-4#readme",
   "dependencies": {
-    "express": "^5.1.0",
-    "node-fetch": "^3.3.2"
+    "express": "^5.2.1"
   }
 }

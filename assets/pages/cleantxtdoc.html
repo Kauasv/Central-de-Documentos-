@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width,initial-scale=1">
+
+<title>Limpador NFS-e</title>
+
+<style>
+
+    /* =========================================================
+    RESET
+    ========================================================= */
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+
+        font-family:
+        'Segoe UI',
+        Tahoma,
+        Geneva,
+        Verdana,
+        sans-serif;
+    }
+
+    /* =========================================================
+    PALETA
+    ========================================================= */
+
+    :root{
+
+        --color-1:#0020bd;
+
+        --color-2:#001682;
+
+        --color-3:#000741;
+
+        --border-color:#ff0000;
+
+        --White-Color:#f93131;
+
+        --dark-1:#0e0e0e;
+
+        --dark-2:#2b2a2a;
+
+        --white:#ffffff;
+    }
+
+    /* =========================================================
+    BODY
+    ========================================================= */
+
+    body{
+
+        min-height:100vh;
+
+        background:
+        linear-gradient(
+            135deg,
+            var(--White-Color),
+            var(--color-1),
+            var(--color-2),
+            var(--color-3),
+            var(--White-Color)
+        );
+
+        display:flex;
+
+        justify-content:center;
+
+        align-items:center;
+
+        padding:30px;
+
+        color:white;
+    }
+
+    /* =========================================================
+    CONTAINER
+    ========================================================= */
+
+    .container{
+
+        width:100%;
+
+        max-width:1400px;
+
+        background:
+        rgba(15,15,15,.82);
+
+        backdrop-filter:blur(8px);
+
+        border-radius:22px;
+
+        padding:35px;
+
+        border:
+        1px solid rgba(255,255,255,.08);
+
+        box-shadow:
+        0 0 30px rgba(0,0,0,.45);
+    }
+
+    /* =========================================================
+    TÍTULO
+    ========================================================= */
+
+    h1{
+
+        font-size:42px;
+
+        margin-bottom:30px;
+
+        text-align:center;
+
+        color:white;
+
+        text-shadow:
+        0 0 12px rgba(0,0,0,.5);
+    }
+    /* =========================================================
+    Texto
+    ========================================================= */
+    p{
+
+        font-size:15px;
+
+        margin-bottom:10;
+
+        text-align:center;
+
+        color:white;
+
+        text-shadow:
+        0 0 12px rgb(0, 0, 0);
+    }
+
+    /* =========================================================
+    AREA
+    ========================================================= */
+
+    .area{
+
+        display:grid;
+
+        grid-template-columns:
+        repeat(auto-fit,minmax(400px,1fr));
+
+        gap:25px;
+    }
+
+    /* =========================================================
+    BOX
+    ========================================================= */
+
+    .box{
+
+        display:flex;
+
+        flex-direction:column;
+    }
+
+    /* =========================================================
+    LABEL
+    ========================================================= */
+
+    label{
+
+        margin-bottom:12px;
+
+        font-size:18px;
+
+        font-weight:bold;
+
+        color:#f3f3f3;
+    }
+
+    /* =========================================================
+    TEXTAREA
+    ========================================================= */
+
+    textarea{
+
+        height:500px;
+
+        resize:none;
+
+        border:none;
+
+        outline:none;
+
+        border-radius:18px;
+
+        padding:20px;
+
+        background:
+        rgba(255,255,255,.06);
+
+        color:white;
+
+        font-size:15px;
+
+        line-height:1.7;
+
+        border:
+        1px solid rgba(255,255,255,.12);
+
+        transition:.3s;
+    }
+
+    textarea:focus{
+
+        border-color:red;
+
+        box-shadow:
+        0 0 15px rgba(255,0,0,.35);
+    }
+
+    /* =========================================================
+    BOTOES
+    ========================================================= */
+
+    .botoes{
+
+        display:flex;
+
+        gap:15px;
+
+        margin-top:25px;
+
+        flex-wrap:wrap;
+    }
+
+    /* =========================================================
+    BOTÕES
+    ========================================================= */
+
+    button{
+
+        flex:1;
+
+        min-width:220px;
+
+        padding:16px;
+
+        border:none;
+
+        border-radius:14px;
+
+        cursor:pointer;
+
+        font-size:15px;
+
+        font-weight:bold;
+
+        transition:.3s;
+
+        color:white;
+    }
+
+    /* =========================================================
+    BOTÃO LIMPAR
+    ========================================================= */
+
+    .limpar{
+
+        background:
+        linear-gradient(
+            135deg,
+            var(--color-1),
+            var(--color-2)
+        );
+
+        box-shadow:
+        0 0 15px rgba(0,32,189,.45);
+    }
+
+    /* =========================================================
+    BOTÃO COPIAR
+    ========================================================= */
+
+    .copiar{
+
+        background:
+        linear-gradient(
+            135deg,
+            #16a34a,
+            #15803d
+        );
+
+        box-shadow:
+        0 0 15px rgba(34,197,94,.35);
+    }
+
+    /* =========================================================
+    HOVER BOTÕES
+    ========================================================= */
+
+    button:hover{
+
+        transform:
+        translateY(-3px)
+        scale(1.02);
+
+        opacity:.95;
+    }
+
+    /* =========================================================
+    SCROLLBAR
+    ========================================================= */
+
+    textarea::-webkit-scrollbar{
+
+        width:10px;
+    }
+
+    textarea::-webkit-scrollbar-track{
+
+        background:#111;
+    }
+
+    textarea::-webkit-scrollbar-thumb{
+
+        background:
+        linear-gradient(
+            180deg,
+            var(--White-Color),
+            var(--color-1)
+        );
+
+        border-radius:20px;
+    }
+
+    /* =========================================================
+    RESPONSIVO
+    ========================================================= */
+
+    @media(max-width:768px){
+
+        body{
+
+            padding:15px;
+        }
+
+        .container{
+
+            padding:20px;
+        }
+
+        h1{
+
+            font-size:30px;
+        }
+
+        textarea{
+
+            height:350px;
+        }
+
+        button{
+
+            width:100%;
+        }
+    }
+
+    /* =========================================================
+    DARK MODE
+    ========================================================= */
+
+    body.dark-mode{
+
+        background:
+        linear-gradient(
+            135deg,
+            #050505,
+            #111111,
+            #1a1a1a,
+            #0d0d0d
+        );
+
+        color:#f1f1f1;
+    }
+
+    /* =========================================================
+    CONTAINER
+    ========================================================= */
+
+    body.dark-mode .container{
+
+        background:
+        rgba(0,0,0,.82);
+
+        border:
+        1px solid rgba(255,255,255,.05);
+
+        box-shadow:
+        0 0 35px rgba(0,0,0,.7);
+    }
+
+    /* =========================================================
+    TITULO
+    ========================================================= */
+
+    body.dark-mode h1{
+
+        color:#ffffff;
+
+        text-shadow:
+        0 0 10px rgba(255,255,255,.08);
+    }
+
+    /* =========================================================
+    LABELS
+    ========================================================= */
+
+    body.dark-mode label{
+
+        color:#d1d5db;
+    }
+
+    /* =========================================================
+    TEXTAREA
+    ========================================================= */
+
+    body.dark-mode textarea{
+
+        background:
+        rgba(255,255,255,.03);
+
+        border:
+        1px solid rgba(255,255,255,.08);
+
+        color:#f8fafc;
+    }
+
+    body.dark-mode textarea:focus{
+
+        border-color:#3b82f6;
+
+        box-shadow:
+        0 0 15px rgba(59,130,246,.35);
+    }
+
+    /* =========================================================
+    BOTÃO LIMPAR
+    ========================================================= */
+
+    body.dark-mode .limpar{
+
+        background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        );
+
+        box-shadow:
+        0 0 18px rgba(37,99,235,.35);
+    }
+
+    /* =========================================================
+    BOTÃO COPIAR
+    ========================================================= */
+
+    body.dark-mode .copiar{
+
+        background:
+        linear-gradient(
+            135deg,
+            #16a34a,
+            #15803d
+        );
+
+        box-shadow:
+        0 0 18px rgba(34,197,94,.25);
+    }
+
+    /* =========================================================
+    HOVER BOTÕES
+    ========================================================= */
+
+    body.dark-mode button:hover{
+
+        transform:
+        translateY(-3px)
+        scale(1.02);
+
+        filter:brightness(1.08);
+    }
+
+    /* =========================================================
+    SCROLLBAR
+    ========================================================= */
+
+    body.dark-mode textarea::-webkit-scrollbar-track{
+
+        background:#050505;
+    }
+
+    body.dark-mode textarea::-webkit-scrollbar-thumb{
+
+        background:
+        linear-gradient(
+            180deg,
+            #2563eb,
+            #1d4ed8
+        );
+    }
+
+    /* =========================================================
+    BOTÃO TOGGLE DARK MODE
+    ========================================================= */
+
+    .toggle-theme{
+
+        position:fixed;
+
+        top:20px;
+
+        right:20px;
+
+        border:none;
+
+        width:55px;
+
+        height:55px;
+
+        border-radius:50%;
+
+        cursor:pointer;
+
+        font-size:22px;
+
+        background:
+        linear-gradient(
+            135deg,
+            #ffffff,
+            #d4d4d4
+        );
+
+        color:#111;
+
+        box-shadow:
+        0 0 18px rgba(0,0,0,.35);
+
+        transition:.3s;
+
+        z-index:9999;
+    }
+
+    .toggle-theme:hover{
+
+        transform:
+        scale(1.08)
+        rotate(8deg);
+    }
+
+    /* =========================================================
+    BOTÃO DARK MODE ATIVO
+    ========================================================= */
+
+    body.dark-mode .toggle-theme{
+
+        background:
+        linear-gradient(
+            135deg,
+            #1e293b,
+            #0f172a
+        );
+
+        color:#ffffff;
+
+        box-shadow:
+        0 0 18px rgba(255,255,255,.08);
+    }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Limpador de Texto Para Nota Fiscal</h1>
+<br>    
+<p>Esta Rotina tem a função de limpar o texto copiado do ERP, </p>
+<p>removendo acentos, quebras de linha, caracteres especiais e espaços em branco.</p>
+<br>
+<div class="area">
+
+<div class="box">
+
+<label>Texto Original</label>
+
+<textarea
+id="entrada"
+placeholder="Cole aqui o texto do ERP">
+</textarea>
+
+</div>
+
+<div class="box">
+
+<label>Texto Tratado</label>
+
+<textarea
+id="saida"
+readonly>
+</textarea>
+
+</div>
+
+</div>
+
+<div class="botoes">
+
+<button
+class="limpar"
+onclick="limparTexto()">
+
+Limpar Texto
+
+</button>
+
+<button
+class="copiar"
+onclick="copiarTexto()">
+
+Copiar Texto
+
+</button>
+
+</div>
+
+</div>
+
+    <script>
+
+    function removerAcentos(texto){
+
+        return texto
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g,'');
+
+    }
+
+    function limparTexto(){
+
+        let texto =
+        document
+        .getElementById("entrada")
+        .value;
+
+        // remove acentos
+        texto =
+        removerAcentos(texto);
+
+        // remove quebra de linha
+        texto =
+        texto.replace(/\n/g,' ');
+
+        // remove tab
+        texto =
+        texto.replace(/\t/g,' ');
+
+        // remove ; e -
+        texto =
+        texto.replace(/[;-]/g,'');
+
+        // remove especiais
+        texto =
+        texto.replace(
+        /[^a-zA-Z0-9\s.,:/()]/g,
+        ''
+        );
+
+        // remove espaços duplicados
+        texto =
+        texto.replace(/\s+/g,' ');
+
+        // organiza :
+        texto =
+        texto.replace(
+        /\s*:\s*/g,
+        ': '
+        );
+
+        texto =
+        texto.trim();
+
+        document
+        .getElementById("saida")
+        .value =
+        texto;
+    }
+
+    function copiarTexto(){
+
+        let campo =
+        document
+        .getElementById("saida");
+
+        navigator
+        .clipboard
+        .writeText(
+            campo.value
+        );
+
+        alert(
+            "Texto copiado!"
+        );
+    }
+
+    </script>
+    <script src="../scripts/Sidenav.js"></script>
+    <!--Script para poder realizara a açãodo botão de dark e white -->
+    <script src="../scripts/Buton.js"></script> 
+
+</body>
+</html>

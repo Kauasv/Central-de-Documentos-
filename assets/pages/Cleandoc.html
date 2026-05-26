@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Gerador NFS-e | Gerdau</title>
+
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" type="image/png" href="/assets/src/logo.png">
+
+</head>
+<body>
+
+<!-- MENU SUPERIOR -->
+<nav class="menu">
+
+<ul>
+
+<li class="item">
+<button class="btn-imagem">
+<img src="/assets/src/logo.png" alt="Logo">
+</button>
+</li>
+
+<li class="item">
+<button class="btn">
+Início
+</button>
+</li>
+
+<li class="item">
+<button class="btn">
+Ferramentas
+</button>
+</li>
+
+<li class="item">
+<button class="btn">
+Gerador NFS-e
+</button>
+</li>
+
+</ul>
+
+</nav>
+
+
+<header>
+
+<h1>Gerador NFS-e</h1>
+
+<p>
+Modelo automatizado para geração de texto fiscal
+</p>
+
+</header>
+
+
+
+<main>
+
+<h2>Gerdau - Retorno Material / Serviço</h2>
+
+<!-- <div class="nf-grid">
+
+<select id="tipo">
+
+<option value="material">
+Retorno Material
+</option>
+
+<option value="servico">
+Retorno Serviço
+</option>
+
+</select>
+
+
+<input
+id="pedido"
+placeholder="Pedido de Compras">
+
+
+<input
+id="nf"
+placeholder="NF Envio">
+
+
+<input
+id="emissao"
+placeholder="Data emissão">
+
+
+<input
+id="req"
+placeholder="Requisição">
+
+
+<input
+id="ordem"
+placeholder="Ordem">
+
+
+<input
+id="ni"
+placeholder="NI">
+
+
+<input
+id="os"
+placeholder="OS">
+
+
+</div> -->
+<div class="nf-grid">
+
+<select id="tipo">
+<option value="material">Retorno Material</option>
+<option value="servico">Retorno Serviço</option>
+</select>
+
+<input id="pedido" placeholder="Pedido de Compras">
+
+<input id="nf" placeholder="NF Envio">
+
+<input id="emissao" placeholder="Data emissão">
+
+<input id="req" placeholder="Requisição">
+
+<input id="ordem" placeholder="Ordem">
+
+<input id="ni" placeholder="NI">
+
+<input id="os" placeholder="OS">
+
+<input
+id="itens"
+placeholder="Itens: 0001,0002,0003">
+
+</div>
+
+
+<div class="acoes">
+
+<button onclick="gerarTexto()">
+Gerar Texto
+</button>
+
+<button onclick="copiarTexto()">
+Copiar
+</button>
+
+</div>
+
+
+
+<textarea
+id="resultado"
+readonly
+placeholder="Resultado gerado aparecerá aqui">
+</textarea>
+
+
+</main>
+
+
+
+<aside>
+
+<h4>Exemplo</h4>
+
+<p>
+
+Pedido: 4523618606<br>
+NF: 3476702<br>
+Requisição: 0063775941<br>
+Ordem: 80532822<br>
+NI: 10381219<br>
+OS: 8411
+
+</p>
+
+</aside>
+
+
+
+<footer>
+
+© Sistema interno • Gerador NFS-e
+
+</footer>
+
+
+<script>
+
+function limpar(txt){
+
+return txt
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,'')
+.replace(/[;-]/g,'')
+.replace(/\s+/g,' ')
+.trim()
+
+}
+
+
+function gerarItens(){
+
+let itens=
+document
+.getElementById("itens")
+.value;
+
+if(!itens)
+return "";
+
+
+return itens
+.split(",")
+
+.map(item=>item.trim())
+
+.filter(item=>item!="")
+
+.map(item=>"ITEM "+item)
+
+.join(" ");
+
+}
+
+
+
+function gerarTexto(){
+
+let tipo=
+document.getElementById("tipo").value;
+
+let pedido=
+document.getElementById("pedido").value;
+
+let nf=
+document.getElementById("nf").value;
+
+let emissao=
+document.getElementById("emissao").value;
+
+let req=
+document.getElementById("req").value;
+
+let ordem=
+document.getElementById("ordem").value;
+
+let ni=
+document.getElementById("ni").value;
+
+let os=
+document.getElementById("os").value;
+
+let itens=
+gerarItens();
+
+let texto='';
+
+
+if(tipo=="material"){
+
+texto=`
+
+PEDIDO COMPRAS: ${pedido}
+
+RETORNO MATERIAL ENVIADO PARA CONSERTO
+
+CONF NF ${nf}
+
+EMISSAO ${emissao}
+
+${itens}
+
+REQUISICAO ${req}
+
+ORDEM ${ordem}
+
+NI ${ni}
+
+NF SERVICO OS ${os}
+
+`;
+
+}
+
+
+else{
+
+texto=`
+
+PEDIDO COMPRAS: ${pedido}
+
+RETORNO SERVICO
+
+${itens}
+
+REQUISICAO ${req}
+
+ORDEM ${ordem}
+
+NI ${ni}
+
+NF SERVICO OS ${os}
+
+`;
+
+}
+
+
+texto=
+limpar(texto);
+
+
+document
+.getElementById("resultado")
+.value=
+texto;
+
+}
+
+</script>
+<!-- <script>
+
+function limpar(txt){
+
+return txt
+
+.normalize("NFD")
+
+.replace(/[\u0300-\u036f]/g,'')
+
+.replace(/[;-]/g,'')
+
+.replace(/\s+/g,' ')
+
+.trim()
+
+}
+
+
+
+function gerarTexto(){
+
+let tipo=
+document
+.getElementById("tipo")
+.value;
+
+
+let pedido=
+document
+.getElementById("pedido")
+.value;
+
+
+let nf=
+document
+.getElementById("nf")
+.value;
+
+
+let emissao=
+document
+.getElementById("emissao")
+.value;
+
+
+let req=
+document
+.getElementById("req")
+.value;
+
+
+let ordem=
+document
+.getElementById("ordem")
+.value;
+
+
+let ni=
+document
+.getElementById("ni")
+.value;
+
+
+let os=
+document
+.getElementById("os")
+.value;
+
+
+
+let texto='';
+
+
+
+if(tipo=="material"){
+
+texto=`
+
+PEDIDO COMPRAS: ${pedido}
+
+RETORNO MATERIAL ENVIADO PARA CONSERTO
+
+CONF NF ${nf}
+
+EMISSAO ${emissao}
+
+REQUISICAO ${req}
+
+ORDEM ${ordem}
+
+NI ${ni}
+
+NF SERVICO OS ${os}
+
+`;
+
+}
+
+else{
+
+texto=`
+
+PEDIDO COMPRAS: ${pedido}
+
+RETORNO SERVICO
+
+REQUISICAO ${req}
+
+ORDEM ${ordem}
+
+NI ${ni}
+
+NF SERVICO OS ${os}
+
+`;
+
+}
+
+
+
+texto=
+limpar(texto);
+
+
+
+document
+.getElementById("resultado")
+.value=
+texto;
+
+}
+
+
+
+function copiarTexto(){
+
+let texto=
+document
+.getElementById("resultado")
+.value;
+
+
+navigator
+.clipboard
+.writeText(texto);
+
+
+alert(
+"Texto copiado!"
+);
+
+}
+
+</script> -->
+
+</body>
+</html>
